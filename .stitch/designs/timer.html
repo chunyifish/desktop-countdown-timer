@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>倒數計時器</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: #eef2f6;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating Windows Countdown Widget: 380x290 -->
+  <div
+    class="w-[380px] h-[290px] bg-white rounded-xl border border-slate-200/90 shadow-[0_12px_32px_-8px_rgba(15,23,42,0.12),0_2px_6px_-1px_rgba(15,23,42,0.06)] flex flex-col justify-between p-4 select-none box-border"
+    role="region"
+    aria-label="倒數計時器"
+  >
+    <!-- 1. Top Drag Strip -->
+    <div class="flex items-center justify-between h-7 cursor-grab active:cursor-grabbing">
+      <div class="flex items-center gap-2 text-slate-700">
+        <!-- Custom Stopwatch Outline Icon -->
+        <svg class="w-4 h-4 text-blue-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="10" y1="2" x2="14" y2="2" />
+          <line x1="12" y1="2" x2="12" y2="5" />
+          <circle cx="12" cy="13" r="8" />
+          <polyline points="12 9 12 13 14.5 14.5" />
+        </svg>
+        <span class="text-[13px] font-semibold tracking-tight text-slate-800">倒數計時器</span>
+      </div>
+
+      <div class="flex items-center gap-1">
+        <!-- Active Pin Toggle -->
+        <button
+          type="button"
+          class="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-medium bg-blue-50 text-blue-600 border border-blue-200/80 hover:bg-blue-100/80 transition-colors cursor-pointer"
+          aria-pressed="true"
+          title="置頂"
+        >
+          <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M16 3a1 1 0 0 1 .707.293l4 4a1 1 0 0 1-.293 1.62l-2.9.967-2.6 2.6.54 3.24a1 1 0 0 1-1.694.872L10.5 13.33l-4.793 4.793a1 1 0 0 1-1.414-1.414L9.086 11.916 5.824 8.654a1 1 0 0 1 .872-1.694l3.24.54 2.6-2.6.967-2.9A1 1 0 0 1 14.45 1.3h1.55Z" />
+          </svg>
+          <span>置頂</span>
+        </button>
+
+        <!-- Minimize Dash -->
+        <button
+          type="button"
+          class="w-7 h-7 inline-flex items-center justify-center rounded-md text-slate-500 hover:bg-slate-100 hover:text-slate-700 transition-colors cursor-pointer"
+          aria-label="最小化"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="6" y1="12" x2="18" y2="12" />
+          </svg>
+        </button>
+
+        <!-- Close X -->
+        <button
+          type="button"
+          class="w-7 h-7 inline-flex items-center justify-center rounded-md text-slate-500 hover:bg-red-50 hover:text-red-600 transition-colors cursor-pointer"
+          aria-label="關閉"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 2. Hero: Huge Centered Clickable 05:00 + Progress Track -->
+    <div class="flex flex-col items-center justify-center my-auto pt-1 pb-2">
+      <button
+        type="button"
+        class="tabular-nums text-[62px] leading-none font-bold tracking-tight text-slate-900 hover:text-blue-600 transition-colors cursor-pointer focus:outline-none rounded-lg px-2 py-1"
+        title="點擊編輯時間"
+      >
+        05:00
+      </button>
+
+      <!-- Thin Horizontal Countdown Progress Track with Small Endpoint -->
+      <div class="w-full mt-3.5 px-1">
+        <div class="relative w-full h-1 bg-slate-200 rounded-full">
+          <div class="h-full w-full bg-blue-600 rounded-full relative">
+            <span class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 w-2.5 h-2.5 bg-blue-600 rounded-full ring-2 ring-white shadow-sm"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Four Equally Sized Quick Presets -->
+    <div class="grid grid-cols-4 gap-2">
+      <button
+        type="button"
+        class="h-8 rounded-lg text-[13px] font-medium text-slate-600 bg-slate-100/90 hover:bg-slate-200/70 border border-transparent transition-all cursor-pointer"
+      >
+        1 分
+      </button>
+      <button
+        type="button"
+        class="h-8 rounded-lg text-[13px] font-semibold text-blue-700 bg-blue-50 border border-blue-200 shadow-xs transition-all cursor-pointer"
+        aria-pressed="true"
+      >
+        5 分
+      </button>
+      <button
+        type="button"
+        class="h-8 rounded-lg text-[13px] font-medium text-slate-600 bg-slate-100/90 hover:bg-slate-200/70 border border-transparent transition-all cursor-pointer"
+      >
+        10 分
+      </button>
+      <button
+        type="button"
+        class="h-8 rounded-lg text-[13px] font-medium text-slate-600 bg-slate-100/90 hover:bg-slate-200/70 border border-transparent transition-all cursor-pointer"
+      >
+        25 分
+      </button>
+    </div>
+
+    <!-- 4. Bottom Row: Prominent Wide Play Action + Secondary +1 分鐘 -->
+    <div class="flex items-center gap-2 mt-2.5">
+      <button
+        type="button"
+        class="flex-1 h-10 rounded-lg bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white text-[14px] font-semibold inline-flex items-center justify-center gap-2 shadow-sm transition-colors cursor-pointer"
+      >
+        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+          <polygon points="6 4 20 12 6 20 6 4" />
+        </svg>
+        <span>開始</span>
+      </button>
+
+      <button
+        type="button"
+        class="h-10 px-3.5 rounded-lg bg-slate-100 hover:bg-slate-200/80 active:bg-slate-200 text-slate-700 text-[13px] font-medium border border-slate-200/80 transition-colors cursor-pointer whitespace-nowrap"
+      >
+        +1 分鐘
+      </button>
+    </div>
+  </div>
+</body>
+</html>
